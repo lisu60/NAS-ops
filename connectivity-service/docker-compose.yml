@@ -1,0 +1,20 @@
+services:
+  cf-tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: always
+    command: "tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}"
+
+  nginxproxy:
+    image: nginxproxy/nginx-proxy:1.8-alpine
+    restart: always
+    ports:
+      - 192.168.1.62:80:80
+      - 192.168.1.62:443:443
+    volumes:
+      - /etc/certificates:/etc/nginx/certs:ro
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+
+  vw-connection-test:
+    image: nginx:alpine
+    volumes:
+      - ./dead-weight-16MiB.bin:/usr/share/nginx/html/vrxmkadl:ro
