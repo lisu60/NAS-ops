@@ -13,8 +13,10 @@ services:
     volumes:
       - /etc/certificates:/etc/nginx/certs:ro
       - /var/run/docker.sock:/tmp/docker.sock:ro
+      - ./upload-size.conf:/etc/nginx/conf.d/upload-size.conf:ro
 
   vw-connection-test:
-    image: nginx:alpine
+    image: nginx:alpine 
+    restart: always
     volumes:
       - ./dead-weight-16MiB.bin:/usr/share/nginx/html/vrxmkadl:ro
